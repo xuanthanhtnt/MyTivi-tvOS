@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Xem kênh toàn màn hình (Siri Remote).
-///  ▲ : kênh kế tiếp            ▼ : kênh trước đó
+///  ▲ : kênh phía trên (trước đó)   ▼ : kênh phía dưới (kế tiếp)
 ///  OK / ◄ ► : mở danh sách kênh
 ///  ▶︎❙❙ : hiện lại thanh thông tin
 ///  Giữ OK : thêm/bỏ yêu thích
@@ -51,8 +51,8 @@ struct PlayerScreen: View {
             .ignoresSafeArea()
             .onMoveCommand { dir in
                 switch dir {
-                case .up: move(1)
-                case .down: move(-1)
+                case .up: move(-1)
+                case .down: move(1)
                 case .left, .right: openList()
                 @unknown default: break
                 }
